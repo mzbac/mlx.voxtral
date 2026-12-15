@@ -28,6 +28,8 @@ def make_model(embed_dtype=mx.bfloat16, audio_dtype=mx.float32):
     """Build a minimal model exposing only what _merge_input_embeddings needs."""
     model = VoxtralForConditionalGeneration.__new__(VoxtralForConditionalGeneration)
     model.config = types.SimpleNamespace(audio_token_id=AUDIO_TOKEN)
+    conv1 = types.SimpleNamespace(weight=mx.zeros((1,), dtype=audio_dtype))
+    model.audio_tower = types.SimpleNamespace(conv1=conv1)
 
     def embed_tokens(input_ids):
         batch, seq = input_ids.shape

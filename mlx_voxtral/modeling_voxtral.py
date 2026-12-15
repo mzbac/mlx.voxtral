@@ -344,9 +344,9 @@ class VoxtralForConditionalGeneration(nn.Module):
         one stream shared by every batch row, so the same audio block is
         gathered and broadcast into each row.
 
-        `embed_tokens` returns bf16 while the projector returns float32, so the
-        result is promoted to keep the float32 audio embeddings from being
-        rounded to bf16.
+        If the audio embeddings still differ in dtype from the text embeddings
+        (an encoder in float32 beside a bf16 language model), the result is
+        promoted, so they are never rounded.
         """
         if inputs_embeds is None:
             if input_ids is None:
@@ -360,6 +360,14 @@ class VoxtralForConditionalGeneration(nn.Module):
         audio_counts = audio_mask.sum(axis=1)
         if audio_counts.max() == 0:
             return inputs_embeds
+
+        # The log-Mel features come as float32. Fed so to a bf16 encoder, MLX
+        # promotes the audio embeddings, and with them the whole prompt and the
+        # KV cache, to float32. Match them to the encoder when it shares the
+        # text embeddings' dtype.
+        encoder_dtype = self.audio_tower.conv1.weight.dtype
+        if inputs_embeds.dtype == encoder_dtype:
+            input_features = input_features.astype(encoder_dtype)
 
         audio_embeds = self.get_audio_embeds(input_features)
         expected_audio_tokens = audio_embeds.shape[1]
