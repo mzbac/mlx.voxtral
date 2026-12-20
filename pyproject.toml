@@ -1,10 +1,10 @@
 [project]
+license = "LicenseRef-MITNC-1.0 AND MIT"
+license-files = ["LICENSE", "LICENSE-MIT"]
 name = "mlx-voxtral"
 version = "0.0.6"
 description = "Voxtral audio processing and model implementation for Apple Silicon using MLX"
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE"]
 keywords = ["mlx", "voxtral", "whisper", "audio", "speech", "apple-silicon"]
 requires-python = ">=3.11"
 authors = [
@@ -33,7 +33,7 @@ Issues = "https://github.com/mzbac/mlx.voxtral/issues"
 package = true
 
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [dependency-groups]

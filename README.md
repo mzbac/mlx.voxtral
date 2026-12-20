@@ -239,7 +239,7 @@ outputs = model.generate(
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MITNC-1.0](LICENSE) applies only to original code and documentation by Anchen Li. Outside contributions, including pull requests #5, #6 and #8, retain their MIT terms. Third-party implementations and model weights are excluded. Third-party materials remain subject to their own terms. See [LICENSE-MIT](LICENSE-MIT) for the original MIT terms and notices.
 
 ## Acknowledgments
 
